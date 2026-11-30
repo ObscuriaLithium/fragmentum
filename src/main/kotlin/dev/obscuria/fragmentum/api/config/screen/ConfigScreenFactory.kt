@@ -82,6 +82,13 @@ interface ConfigScreenFactory {
 		configurable: Configurable<String>
 	): OptionBuilder<String, *>
 
+	fun dropdownStringOption(
+		configurable: Configurable<String>,
+		values: () -> List<String>,
+		allowAnyValue: Boolean = false,
+		allowEmptyValue: Boolean = false
+	): OptionBuilder<String, *>
+
 	fun intSliderOption(
 		configurable: Configurable<Int>,
 		step: Int,

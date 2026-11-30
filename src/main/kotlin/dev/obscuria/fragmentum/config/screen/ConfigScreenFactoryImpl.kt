@@ -139,6 +139,20 @@ internal class ConfigScreenFactoryImpl(
 		}
 	}
 
+	override fun dropdownStringOption(
+		configurable: Configurable<String>,
+		values: () -> List<String>,
+		allowAnyValue: Boolean,
+		allowEmptyValue: Boolean
+	): OptionBuilder<String, *> {
+		return option(configurable).controller {
+			DropdownStringControllerBuilder.create(it)
+				.values(values.invoke())
+				.allowAnyValue(allowAnyValue)
+				.allowEmptyValue(allowEmptyValue)
+		}
+	}
+
 	override fun intSliderOption(
 		configurable: Configurable<Int>,
 		step: Int,
