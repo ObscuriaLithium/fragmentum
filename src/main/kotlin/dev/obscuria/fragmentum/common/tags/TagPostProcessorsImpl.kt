@@ -19,11 +19,11 @@ internal object TagPostProcessorsImpl {
 	private const val SOURCE: String = "fragmentum:postprocessor"
 	private val POSTPROCESSORS = ConcurrentHashMap<TagKey<*>, MutableList<TagPostProcessor>>()
 	private val IRREGULAR_DIRECTORIES: Map<ResourceLocation, String> = mapOf(
-		Fragmentum.parseId("block") to "tags/blocks",
-		Fragmentum.parseId("item") to "tags/items",
-		Fragmentum.parseId("entity_type") to "tags/entity_types",
-		Fragmentum.parseId("fluid") to "tags/fluids",
-		Fragmentum.parseId("game_event") to "tags/game_events"
+		Fragmentum.parseId("block") to "blocks",
+		Fragmentum.parseId("item") to "items",
+		Fragmentum.parseId("entity_type") to "entity_types",
+		Fragmentum.parseId("fluid") to "fluids",
+		Fragmentum.parseId("game_event") to "game_events"
 	)
 
 	fun register(tagKey: TagKey<*>, postProcessor: TagPostProcessor) {
