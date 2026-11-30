@@ -1,5 +1,6 @@
 package dev.obscuria.fragmentum.config.screen
 
+import dev.isxander.yacl3.api.LabelOption
 import dev.isxander.yacl3.api.Option
 import dev.isxander.yacl3.api.OptionDescription
 import dev.isxander.yacl3.api.OptionGroup
@@ -26,6 +27,11 @@ internal class ConfigGroupBuilderImpl(
 			image?.let(descBuilder::webpImage)
 			groupBuilder.description(descBuilder.build())
 		}
+	}
+
+	override fun label(component: Component): ConfigGroupBuilder {
+		groupBuilder.option(LabelOption.create(component))
+		return this
 	}
 
 	override fun option(builder: OptionBuilder<*, *>): ConfigGroupBuilder {
