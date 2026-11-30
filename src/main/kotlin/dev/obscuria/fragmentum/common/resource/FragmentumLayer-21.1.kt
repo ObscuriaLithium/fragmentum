@@ -64,8 +64,8 @@ internal object FragmentumLayer {
 			if (fileName != "pack.png") return super.getRootResource(*path)
 			return IoSupplier {
 				runCatching {
-					val resource = Fragmentum::class.java.getResourceAsStream("/assets/icon.png")
-					checkNotNull(resource) { "Resource `assets/icon.png` not found" }
+					val resource = Fragmentum::class.java.getResourceAsStream("/assets/fragmentum_layer.png")
+					checkNotNull(resource) { "Resource `assets/fragmentum_layer.png` not found" }
 					return@runCatching resource
 				}.getOrElse {
 					Fragmentum.LOGGER.error("Failed to load FragmentumLayer icon", it)
