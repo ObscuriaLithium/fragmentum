@@ -3,6 +3,7 @@ package dev.obscuria.fragmentum.api.common.color
 import dev.obscuria.fragmentum.api.common.CodexExtensions.withAlternatives
 import com.mojang.serialization.Codec
 import net.minecraft.util.Mth
+import java.awt.Color
 import kotlin.math.roundToInt
 
 data class ARGB(
@@ -52,6 +53,10 @@ data class ARGB(
 
 	fun toHSV(): HSV {
 		return toRGB().toHSV()
+	}
+
+	fun toColor(): Color {
+		return Color(red, green, blue, alpha)
 	}
 
 	companion object {

@@ -3,6 +3,7 @@ package dev.obscuria.fragmentum.api.common.color
 import dev.obscuria.fragmentum.api.common.CodexExtensions.withAlternatives
 import com.mojang.serialization.Codec
 import net.minecraft.util.Mth
+import java.awt.Color
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -62,6 +63,10 @@ data class RGB(
 			if (max == 0f) 0f
 			else delta / max
 		return HSV(hue, saturation, max)
+	}
+
+	fun toColor(): Color {
+		return Color(red, green, blue)
 	}
 
 	companion object {

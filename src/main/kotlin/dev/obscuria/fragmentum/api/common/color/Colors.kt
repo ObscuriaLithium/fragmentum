@@ -1,5 +1,7 @@
 package dev.obscuria.fragmentum.api.common.color
 
+import java.awt.Color
+
 fun argbOf(alpha: Float, red: Float, green: Float, blue: Float): ARGB {
 	return ARGB(alpha, red, green, blue)
 }
@@ -23,6 +25,15 @@ fun argbOf(components: List<Float>): ARGB {
 	return argbOf(components[0], components[1], components[2], components[3])
 }
 
+fun argbOf(color: Color): ARGB {
+	return ARGB(
+		color.alpha / 255f,
+		color.red / 255f,
+		color.green / 255f,
+		color.blue / 255f
+	)
+}
+
 fun rgbOf(red: Float, green: Float, blue: Float): RGB {
 	return RGB(red, green, blue)
 }
@@ -43,6 +54,14 @@ fun rgbOf(hexadecimal: String): RGB {
 fun rgbOf(normalized: MutableList<Float>): RGB {
 	require(normalized.size == 3)
 	return rgbOf(normalized[0], normalized[1], normalized[2])
+}
+
+fun rgbOf(color: Color): RGB {
+	return RGB(
+		color.alpha / 255f,
+		color.red / 255f,
+		color.green / 255f
+	)
 }
 
 fun hsvOf(hue: Float, saturation: Float, value: Float): HSV {
