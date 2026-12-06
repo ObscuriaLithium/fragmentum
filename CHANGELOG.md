@@ -1,3 +1,19 @@
+## [5.6.0] - 2026-12-06
+
+* Added the Entity Attribute Modification API
+* Fixed the server remaining in memory after shutdown
+* Fixed incorrect AT registration on Forge
+
+## [5.5.0] - 2026-11-30
+
+* Added the Item Data Container API to unify NBT (1.20.1) and Data Components (1.21.1+) handling
+* Added a new Config Screen DSL with YACL as the default backend
+* Added label support to `ConfigGroupBuilder`
+* Added `dropdownStringOption` to `ConfigScreenFactory`
+* Added ATW Color conversion helpers
+* Fixed an incorrect icon displayed for the Fragmentum Layer 
+* Minor improvements and bug fixes
+
 ## [5.4.0] - 2026-10-15
 
 * Added a **Lite** version under **Additional Files** without bundled dependencies, ideal for modpack creators who prefer to manage Fragmentum dependencies manually or already include them in their modpack
