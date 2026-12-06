@@ -85,6 +85,7 @@ class Context(
 	}
 
 	val sourcesUrl: String by lazy { require("mod.sources_url") }
+	val updateUrl: String by lazy { require("mod.update_url") }
 	val homepageUrl: String by lazy { require("mod.homepage_url") }
 	val discordUrl: String by lazy { optional("mod.discord_url") }
 	val issuesUrl: String by lazy { optional("mod.issues_url", "$sourcesUrl/issues") }

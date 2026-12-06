@@ -108,12 +108,15 @@ sealed class Loader(val id: String) {
 				loaderVersion = "[1,)",
 				license = ctx.licenseName,
 				issueTrackerURL = ctx.issuesUrl,
+				updateJSONURL = ctx.updateUrl,
+				displayURL = ctx.homepageUrl,
 				clientSideOnly = !ctx.environmentPhysicalServer,
 				mods = listOf(
 					ForgeMod(
 						modId = ctx.modId,
 						displayName = ctx.modName,
 						version = ctx.baseVersion,
+						updateJSONURL = ctx.updateUrl,
 						displayURL = ctx.homepageUrl,
 						modUrl = ctx.homepageUrl,
 						logoFile = "assets/icon.png",
