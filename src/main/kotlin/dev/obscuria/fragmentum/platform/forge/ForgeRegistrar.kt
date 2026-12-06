@@ -16,9 +16,11 @@ import net.minecraft.world.entity.EntityType
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.Mob
 import net.minecraft.world.entity.SpawnPlacements
+import net.minecraft.world.entity.ai.attributes.Attribute
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier
 import net.minecraft.world.level.levelgen.Heightmap
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent
+import net.minecraftforge.event.entity.EntityAttributeModificationEvent
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent
 import net.minecraftforge.registries.DataPackRegistryEvent
 import net.minecraftforge.registries.DeferredRegister
@@ -109,6 +111,18 @@ internal data class ForgeRegistrar(val modId: String) : Registrar {
 		}
 	}
 
+	override fun addAttributes(
+		predicate: (EntityType<out LivingEntity>) -> Boolean,
+		block: Registrar.AttributeModificationScope.() -> Unit
+	) {
+		ForgeEntrypoint.addListener<EntityAttributeModificationEvent>(modId) {
+			for (entityType in it.types) {
+				if (!predicate.invoke(entityType)) continue
+				block.invoke(ForgeAttributeModificationScope(entityType, it))
+			}
+		}
+	}
+
 	override fun <T : Mob> registerSpawnPlacement(
 		type: Deferred<EntityType<T>>,
 		placementType: SpawnPlacements.Type,
@@ -120,6 +134,20 @@ internal data class ForgeRegistrar(val modId: String) : Registrar {
 				type.get(), placementType, heightmap, predicate,
 				SpawnPlacementRegisterEvent.Operation.REPLACE
 			)
+		}
+	}
+
+	private class ForgeAttributeModificationScope(
+		val entityType: EntityType<out LivingEntity>,
+		val event: EntityAttributeModificationEvent
+	) : Registrar.AttributeModificationScope {
+
+		override fun add(attribute: Deferred<Attribute>) {
+			event.add(entityType, attribute.get())
+		}
+
+		override fun add(attribute: Deferred<Attribute>, value: Double) {
+			event.add(entityType, attribute.get(), value)
 		}
 	}
 }

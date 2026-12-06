@@ -84,10 +84,17 @@ internal data class FabricRegistrar(val modId: String) : Registrar {
 		FabricDefaultAttributeRegistry.register(type.get(), builder.invoke())
 	}
 
+	override fun addAttributes(
+		predicate: (EntityType<out LivingEntity>) -> Boolean,
+		block: Registrar.AttributeModificationScope.() -> Unit
+	) {
+		FabricAttributeModification.addAttributes(predicate, block)
+	}
+
 	//~ if >1.20.1 'SpawnPlacements.Type' -> 'SpawnPlacementType' {
 	override fun <T : Mob> registerSpawnPlacement(
 		type: Deferred<EntityType<T>>,
-		placementType: SpawnPlacements.Type,
+		placementType: SpawnPlacementType,
 		heightmap: Heightmap.Types,
 		predicate: SpawnPlacements.SpawnPredicate<T>
 	) {

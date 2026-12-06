@@ -8,9 +8,11 @@ import net.minecraft.core.Registry
 import net.minecraft.resources.ResourceKey
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.*
+import net.minecraft.world.entity.ai.attributes.Attribute
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier
 import net.minecraft.world.level.levelgen.Heightmap
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent
+import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent
 import net.neoforged.neoforge.registries.DataPackRegistryEvent
 import net.neoforged.neoforge.registries.DeferredRegister
@@ -96,6 +98,18 @@ internal data class NeoforgeRegistrar(val modId: String) : Registrar {
 		}
 	}
 
+	override fun addAttributes(
+		predicate: (EntityType<out LivingEntity>) -> Boolean,
+		block: Registrar.AttributeModificationScope.() -> Unit
+	) {
+		NeoforgeEntrypoint.addListener<EntityAttributeModificationEvent>(modId) {
+			for (entityType in it.types) {
+				if (!predicate.invoke(entityType)) continue
+				block.invoke(NeoforgeAttributeModificationScope(entityType, it))
+			}
+		}
+	}
+
 	//~ if >1.20.1 'SpawnPlacements.Type' -> 'SpawnPlacementType' {
 	override fun <T : Mob> registerSpawnPlacement(
 		type: Deferred<EntityType<T>>,
@@ -111,5 +125,19 @@ internal data class NeoforgeRegistrar(val modId: String) : Registrar {
 		}
 	}
 	//~}
+
+	private class NeoforgeAttributeModificationScope(
+		val entityType: EntityType<out LivingEntity>,
+		val event: EntityAttributeModificationEvent
+	) : Registrar.AttributeModificationScope {
+
+		override fun add(attribute: Deferred<Attribute>) {
+			event.add(entityType, attribute.holder())
+		}
+
+		override fun add(attribute: Deferred<Attribute>, value: Double) {
+			event.add(entityType, attribute.holder(), value)
+		}
+	}
 }
 *///?}
