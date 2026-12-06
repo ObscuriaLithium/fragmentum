@@ -10,19 +10,27 @@ import java.util.*
 sealed class Loader(val id: String) {
 	abstract val modManifestPath: String
 	abstract val excludedResources: List<String>
+	abstract val transformerExtension: String
 	abstract val nestedLibrariesPath: String
 
 	open val isFabricLike: Boolean = false
+
+	abstract fun transformerOutputPath(ctx: Context): String
 
 	abstract fun generateManifest(ctx: Context, includeBundled: Boolean): String
 
 	object Fabric : Loader("fabric") {
 		override val isFabricLike = true
 		override val modManifestPath = "fabric.mod.json"
+		override val transformerExtension = "accesswidener"
 		override val nestedLibrariesPath = "META-INF/jars/"
 		override val excludedResources = listOf(
-			"META-INF/mods.toml", "META-INF/neoforge.mods.toml", "aw/*.cfg", ".cache", "pack.mcmeta"
+			"META-INF/mods.toml", "META-INF/neoforge.mods.toml", ".cache", "pack.mcmeta"
 		)
+
+		override fun transformerOutputPath(ctx: Context): String {
+			return "${ctx.modId}.accesswidener"
+		}
 
 		override fun generateManifest(ctx: Context, includeBundled: Boolean): String {
 			val manifest = FabricManifest(
@@ -55,7 +63,7 @@ sealed class Loader(val id: String) {
 					ModrinthEnvironment.CLIENT_ONLY_SERVER_OPTIONAL, ModrinthEnvironment.CLIENT_AND_SERVER,
 					ModrinthEnvironment.CLIENT_OR_SERVER_PREFERS_BOTH, ModrinthEnvironment.CLIENT_OR_SERVER -> "*"
 				},
-				accessWidener = "aw/${ctx.currentMcVersion}.accesswidener",
+				accessWidener = transformerOutputPath(ctx),
 				entrypoints = mapOf(
 					"main" to listOf("${ctx.modGroup}.${ctx.modId}.platform.fabric.FabricEntrypoint"),
 					"client" to listOf("${ctx.modGroup}.${ctx.modId}.platform.fabric.FabricClientEntrypoint"),
@@ -73,13 +81,17 @@ sealed class Loader(val id: String) {
 
 	sealed class ForgeLike(id: String) : Loader(id) {
 		override val excludedResources = listOf(
-			"fabric.mod.json", "aw/*.accesswidener", ".cache"
+			"fabric.mod.json", ".cache"
 		)
 
+		override val transformerExtension = "cfg"
 		override val nestedLibrariesPath = "META-INF/jarjar/"
 
-		//open val modLoaderId: String = "kotlinforforge"
 		open val modLoaderId: String = "javafml"
+
+		override fun transformerOutputPath(ctx: Context): String {
+			return "META-INF/accesstransformer.cfg"
+		}
 
 		override fun generateManifest(ctx: Context, includeBundled: Boolean): String {
 			val forgeDeps = mutableListOf<ForgeDependency>()
@@ -126,8 +138,7 @@ sealed class Loader(val id: String) {
 					)
 				),
 				dependencies = mapOf(ctx.modId to forgeDeps),
-				mixins = listOf(ForgeMixin("${ctx.modId}.mixins.json")),
-				accessTransformers = listOf(ForgeAccessTransformer("aw/${ctx.stonecutter.current.version}.cfg"))
+				mixins = listOf(ForgeMixin("${ctx.modId}.mixins.json"))
 			)
 
 			return TOML.encodeToString(manifest)

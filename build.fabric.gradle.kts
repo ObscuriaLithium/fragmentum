@@ -19,6 +19,15 @@ stonecutter {
 platform {
 	loader = "fabric"
 	dependencies {
+		bundled("fabric-language-kotlin") {
+			fabricLikeVersionRange = ">=${versionProp("deps.fabric-language-kotlin")}"
+		}
+		bundled("forgeconfigapiport") {
+			fabricLikeVersionRange = ">=${versionProp("deps.forge-config-api-port")}"
+		}
+		bundled("yet_another_config_lib_v3") {
+			fabricLikeVersionRange = ">=${versionProp("deps.yacl")}"
+		}
 		required("minecraft") {
 			fabricLikeVersionRange = prop("deps.minecraft")
 		}
@@ -30,20 +39,11 @@ platform {
 			fabricLikeVersionRange = ">=${prop("deps.fabric-loader")}"
 		}
 		optional("modmenu") {}
-		bundled("fabric-language-kotlin") {
-			fabricLikeVersionRange = ">=${versionProp("deps.fabric-language-kotlin")}"
-		}
-		bundled("forgeconfigapiport") {
-			fabricLikeVersionRange = ">=${versionProp("deps.forge-config-api-port")}"
-		}
-		bundled("yet_another_config_lib_v3") {
-			fabricLikeVersionRange = ">=${versionProp("deps.yacl")}"
-		}
 	}
 }
 
 loom {
-	accessWidenerPath = rootProject.file("src/main/resources/aw/${sc.current.version}.accesswidener")
+	accessWidenerPath = transformerSource("accesswidener")
 	runs.named("client") {
 		client()
 		ideConfigGenerated(true)

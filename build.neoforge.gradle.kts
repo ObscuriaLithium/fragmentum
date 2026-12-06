@@ -16,24 +16,24 @@ stonecutter {
 platform {
 	loader = "neoforge"
 	dependencies {
-		required("minecraft") {
-			forgeLikeVersionRange = prop("deps.minecraft")
-		}
-		required("neoforge") {
-			forgeLikeVersionRange.set("[1,)")
-		}
 		bundled("kotlinforforge") {
 			forgeLikeVersionRange = "[${versionProp("deps.kotlinforforge")},)"
 		}
 		bundled("yet_another_config_lib_v3") {
 			forgeLikeVersionRange = "[${versionProp("deps.yacl")},)"
 		}
+		required("minecraft") {
+			forgeLikeVersionRange = prop("deps.minecraft")
+		}
+		required("neoforge") {
+			forgeLikeVersionRange.set("[1,)")
+		}
 	}
 }
 
 neoForge {
 	version = prop("deps.neoforge")
-	accessTransformers.from(rootProject.file("src/main/resources/aw/${stonecutter.current.version}.cfg"))
+	accessTransformers.from(transformerSource("cfg"))
 	validateAccessTransformers = true
 
 	if (hasProperty("deps.parchment")) parchment {

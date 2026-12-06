@@ -35,8 +35,7 @@ data class ForgeManifest(
 	val clientSideOnly: Boolean,
 	val mods: List<ForgeMod>,
 	val dependencies: Map<String, List<ForgeDependency>> = emptyMap(),
-	val mixins: List<ForgeMixin> = emptyList(),
-	val accessTransformers: List<ForgeAccessTransformer> = emptyList()
+	val mixins: List<ForgeMixin> = emptyList()
 )
 
 @Serializable
@@ -65,6 +64,3 @@ data class ForgeDependency(
 
 @Serializable
 data class ForgeMixin(val config: String)
-
-@Serializable
-data class ForgeAccessTransformer(val file: String)

@@ -16,29 +16,25 @@ stonecutter {
 platform {
 	loader = "forge"
 	dependencies {
-		required("minecraft") {
-			forgeLikeVersionRange = prop("deps.minecraft")
-		}
-		required("forge") {
-			forgeLikeVersionRange.set("[1,)")
-		}
 		bundled("kotlinforforge") {
 			forgeLikeVersionRange = "[${versionProp("deps.kotlinforforge")},)"
 		}
 		bundled("yet_another_config_lib_v3") {
 			forgeLikeVersionRange = "[${versionProp("deps.yacl")},)"
 		}
+		required("minecraft") {
+			forgeLikeVersionRange = prop("deps.minecraft")
+		}
+		required("forge") {
+			forgeLikeVersionRange.set("[1,)")
+		}
 	}
 }
 
 legacyForge {
 	version = "${prop("deps.minecraft")}-${prop("deps.forge")}"
-
+	accessTransformers.from(transformerSource("cfg"))
 	validateAccessTransformers = true
-
-	accessTransformers.from(
-		rootProject.file("src/main/resources/aw/${sc.current.version}.cfg")
-	)
 
 	runs {
 		register("client") {
